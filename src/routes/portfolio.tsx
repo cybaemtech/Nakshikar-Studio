@@ -1,21 +1,29 @@
 import { createFileRoute, redirect } from "@tanstack/react-router";
-import { slugToCategory, categoryToSlug } from "@/lib/categorySlugs";
+import { slugToCategory } from "@/lib/categorySlugs";
+import { type Category } from "@/data/worksData";
 import { WorkPortfolio } from "@/components/WorkPortfolio";
 import { PORTFOLIO_OVERVIEW_SEO } from "@/data/portfolioCategorySeo";
 
-interface PortfolioSearch {
-  category?: string;
-  page?: number;
-}
-
 export const Route = createFileRoute("/portfolio")({
-  validateSearch: (search: Record<string, unknown>): PortfolioSearch => {
-    const categoryParam = typeof search.category === "string" ? search.category : undefined;
-    const pageParam = Number(search.page);
-    return {
-      category: categoryParam,
-      page: pageParam > 0 ? pageParam : undefined,
-    };
+  beforeLoad: ({ location }) => {
+    if (location.searchStr) {
+      const params = new URLSearchParams(location.searchStr);
+      const searchCat = params.get("category");
+      if (typeof window !== "undefined" && searchCat) {
+        const matched = slugToCategory(searchCat);
+        if (matched) {
+          try {
+            sessionStorage.setItem("portfolio_active_category", matched);
+          } catch {
+            // ignore storage errors
+          }
+        }
+      }
+      throw redirect({
+        to: "/portfolio",
+        replace: true,
+      });
+    }
   },
 
   head: () => ({
@@ -61,7 +69,7 @@ export const Route = createFileRoute("/portfolio")({
                   "@type": "ListItem",
                   position: 1,
                   name: "Home",
-                  item: "https://nakshikarsstudio.com/",
+                  item: "https://nakshikarsstudio.com",
                 },
                 {
                   "@type": "ListItem",
@@ -81,26 +89,19 @@ export const Route = createFileRoute("/portfolio")({
 });
 
 function PortfolioRouteComponent() {
-  const { category: searchCat, page } = Route.useSearch();
-  let initialCat = "Graphics";
-  if (searchCat) {
-    const matched = slugToCategory(searchCat);
-    if (matched) initialCat = matched;
-  } else if (typeof window !== "undefined") {
+  let initialCat: Category = "Graphics";
+  if (typeof window !== "undefined") {
     try {
       const saved = sessionStorage.getItem("portfolio_active_category");
       if (saved) {
         sessionStorage.removeItem("portfolio_active_category");
-        initialCat = saved;
+        const matched = slugToCategory(saved);
+        if (matched) initialCat = matched;
       }
-    } catch (e) {}
+    } catch {
+      // ignore storage errors
+    }
   }
 
-  return (
-    <WorkPortfolio
-      initialCategory={initialCat as any}
-      initialPage={page || 1}
-      isCategoryRoute={false}
-    />
-  );
+  return <WorkPortfolio initialCategory={initialCat} initialPage={1} isCategoryRoute={false} />;
 }

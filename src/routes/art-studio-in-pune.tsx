@@ -66,7 +66,7 @@ const LOCAL_BUSINESS_SCHEMA = {
   "name": "Nakshikar's studio",
   "image": "https://nakshikarsstudio.com/assets/logo-37ICZ1Uk.png",
   "@id": "https://nakshikarsstudio.com/#localbusiness",
-  "url": "https://nakshikarsstudio.com/",
+  "url": "https://nakshikarsstudio.com",
   "telephone": "98908 13587",
   "priceRange": "$$$",
   "address": {
@@ -102,7 +102,7 @@ const LOCAL_BUSINESS_SCHEMA = {
     "https://www.youtube.com/@nakshikardesignsstudiopune8380",
     "https://www.linkedin.com/company/nakshikars-studio/",
     "https://in.pinterest.com/nakshikars_studio/",
-    "https://nakshikarsstudio.com/",
+    "https://nakshikarsstudio.com",
   ],
 };
 
@@ -114,13 +114,13 @@ const BREADCRUMB_SCHEMA = {
       "@type": "ListItem",
       "position": 1,
       "name": "home",
-      "item": "https://nakshikarsstudio.com/art-studio-in-pune",
+      "item": "https://nakshikarsstudio.com/art-studio-in-pune/",
     },
     {
       "@type": "ListItem",
       "position": 2,
       "name": "Art Studio in Pune",
-      "item": "https://nakshikarsstudio.com/art-studio-in-pune",
+      "item": "https://nakshikarsstudio.com/art-studio-in-pune/",
     },
   ],
 };
@@ -261,7 +261,7 @@ export const Route = createFileRoute("/art-studio-in-pune")({
       },
       {
         property: "og:url",
-        content: "https://nakshikarsstudio.com/art-studio-in-pune",
+        content: "https://nakshikarsstudio.com/art-studio-in-pune/",
       },
       {
         "script:ld+json": {
@@ -273,7 +273,7 @@ export const Route = createFileRoute("/art-studio-in-pune")({
     links: [
       {
         rel: "canonical",
-        href: "https://nakshikarsstudio.com/art-studio-in-pune",
+        href: "https://nakshikarsstudio.com/art-studio-in-pune/",
       },
     ],
   }),

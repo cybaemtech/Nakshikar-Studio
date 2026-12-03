@@ -1,11 +1,9 @@
 import { useState, useEffect, useRef } from "react";
-import { useNavigate } from "@tanstack/react-router";
 import { motion, AnimatePresence } from "framer-motion";
 import { ArrowUpRight, X, ChevronLeft, ChevronRight, Layers } from "lucide-react";
 import { SectionEyebrow } from "@/components/SectionEyebrow";
 import { LazyImage } from "@/components/LazyImage";
 import { ALL_WORKS, CATEGORIES, type WorkItem, type Category } from "@/data/worksData";
-import { categoryToSlug } from "@/lib/categorySlugs";
 
 import logoF1 from "@/assets/Nakshikar logos image/Logo F 1.jpg";
 import logoF2 from "@/assets/Nakshikar logos image/Logo F 2.jpg";
@@ -82,9 +80,7 @@ interface WorkPortfolioProps {
 export function WorkPortfolio({
   initialCategory = "Graphics",
   initialPage = 1,
-  isCategoryRoute = false,
 }: WorkPortfolioProps) {
-  const navigate = useNavigate();
   const galleryRef = useRef<HTMLDivElement>(null);
   const columnCount = useColumnCount();
 
@@ -138,26 +134,11 @@ export function WorkPortfolio({
   const handleCategoryChange = (newCat: Category) => {
     setActiveCategory(newCat);
     setCurrentPage(1);
-
-    // Keep URL strictly as /portfolio
-    if (typeof window !== "undefined" && window.location.pathname !== "/portfolio") {
-      (navigate as any)({
-        to: "/portfolio",
-        search: {},
-        replace: true,
-      });
-    }
   };
 
   const handlePageChange = (newPage: number) => {
     if (newPage < 1 || newPage > totalPages) return;
     setCurrentPage(newPage);
-
-    (navigate as any)({
-      to: "/portfolio",
-      search: newPage > 1 ? { page: newPage } : {},
-      replace: true,
-    });
 
     if (galleryRef.current) {
       galleryRef.current.scrollIntoView({ behavior: "smooth", block: "start" });

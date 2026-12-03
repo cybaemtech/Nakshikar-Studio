@@ -3,7 +3,7 @@
 > Nakshikar's Studio is a custom art and design atelier in Pune, Pimpri Chinchwad, and Mumbai creating handcrafted paintings, wall murals, 3D feature walls, sculptures, luxury nameplates, brand identity, and interior art styling.
 
 ## Pages
-- [Home](https://nakshikarsstudio.com/): Overview of Nakshikar's Studio, creative disciplines, process, and client stories.
+- [Home](https://nakshikarsstudio.com): Overview of Nakshikar's Studio, creative disciplines, process, and client stories.
 - [About Us](https://nakshikarsstudio.com/about): Studio background since 2011, artistry philosophy, and leadership.
 - [Services](https://nakshikarsstudio.com/services): Complete overview of custom art, mural, painting, signage, and interior consulting services.
 - [Portfolio](https://nakshikarsstudio.com/portfolio): Gallery of completed paintings, murals, wall designs, nameplates, and branding projects.

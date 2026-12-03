@@ -31,17 +31,11 @@ for (const [routePath, seo] of Object.entries(ROUTES_SEO)) {
     console.log(`✓ / -> dist/index.html`);
   } else {
     const cleanPath = routePath.replace(/^\/+/, "");
-    const routeDir = path.resolve(distDir, cleanPath);
-    fs.mkdirSync(routeDir, { recursive: true });
-
-    const routeIndexPath = path.resolve(routeDir, "index.html");
-    fs.writeFileSync(routeIndexPath, generatedHtml, "utf8");
-
     const flatHtmlPath = path.resolve(distDir, `${cleanPath}.html`);
     fs.mkdirSync(path.dirname(flatHtmlPath), { recursive: true });
     fs.writeFileSync(flatHtmlPath, generatedHtml, "utf8");
 
-    console.log(`✓ ${routePath} -> dist/${cleanPath}/index.html & dist/${cleanPath}.html`);
+    console.log(`✓ ${routePath} -> dist/${cleanPath}.html`);
   }
 }
 

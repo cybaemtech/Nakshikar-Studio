@@ -1,42 +1,44 @@
-# Domain Canonicalization (301 Redirect www & HTTP to https://nakshikarsstudio.com/)
+# Domain Canonicalization (301 Redirect www & HTTP to https://nakshikarsstudio.com)
+http://nakshikarsstudio.com/  https://nakshikarsstudio.com  301!
+http://www.nakshikarsstudio.com/  https://nakshikarsstudio.com  301!
+https://www.nakshikarsstudio.com/  https://nakshikarsstudio.com  301!
 http://nakshikarsstudio.com/*  https://nakshikarsstudio.com/:splat  301!
 http://www.nakshikarsstudio.com/*  https://nakshikarsstudio.com/:splat  301!
 https://www.nakshikarsstudio.com/*  https://nakshikarsstudio.com/:splat  301!
 
-# 301 Single-Hop Redirects for old filter URLs (?category=...) to clean category routes
-/work category=Graphics /portfolio/graphics 301!
-/work category=graphics /portfolio/graphics 301!
-/portfolio category=Graphics /portfolio/graphics 301!
-/portfolio category=graphics /portfolio/graphics 301!
+# 301 Redirects: legacy /work, /work/*, /portfolio/, /portfolio/*, and portfolio query URLs -> clean /portfolio (no trailing slash)
+/work  /portfolio  301!
+/work/*  /portfolio  301!
+/portfolio/  /portfolio  301!
+/portfolio/*  /portfolio  301!
+/portfolio category=:category  /portfolio  301!
+/portfolio page=:page  /portfolio  301!
 
-/work category=Wall%20Design /portfolio/wall-design 301!
-/work category=wall-design /portfolio/wall-design 301!
-/portfolio category=Wall%20Design /portfolio/wall-design 301!
-/portfolio category=wall-design /portfolio/wall-design 301!
+# 301 Redirects: trailing-slash & service alias URLs -> clean canonical URLs (no trailing slash)
+/about/  /about  301!
+/contact/  /contact  301!
+/privacy-policy/  /privacy-policy  301!
+/services/  /services  301!
+/services/graphics/  /services/graphics  301!
+/services/wall-design/  /services/wall-design  301!
+/services/paintings/  /services/paintings  301!
+/services/murals/  /services/murals  301!
+/services/nameplates/  /services/nameplates  301!
+/services/interior-support/  /services/interior-support  301!
+/services/walldesign  /services/wall-design  301!
+/services/walldesign/  /services/wall-design  301!
+/services/painting  /services/paintings  301!
+/services/painting/  /services/paintings  301!
+/services/mural  /services/murals  301!
+/services/mural/  /services/murals  301!
+/services/nameplate  /services/nameplates  301!
+/services/nameplate/  /services/nameplates  301!
+/services/interiorsupport  /services/interior-support  301!
+/services/interiorsupport/  /services/interior-support  301!
 
-/work category=Paintings /portfolio/paintings 301!
-/work category=paintings /portfolio/paintings 301!
-/portfolio category=Paintings /portfolio/paintings 301!
-/portfolio category=paintings /portfolio/paintings 301!
-
-/work category=Murals /portfolio/murals 301!
-/work category=murals /portfolio/murals 301!
-/portfolio category=Murals /portfolio/murals 301!
-/portfolio category=murals /portfolio/murals 301!
-
-/work category=Nameplates /portfolio/nameplates 301!
-/work category=nameplates /portfolio/nameplates 301!
-/portfolio category=Nameplates /portfolio/nameplates 301!
-/portfolio category=nameplates /portfolio/nameplates 301!
-
-/work category=Interior%20Support /portfolio/interior-support 301!
-/work category=interior-support /portfolio/interior-support 301!
-/portfolio category=Interior%20Support /portfolio/interior-support 301!
-/portfolio category=interior-support /portfolio/interior-support 301!
-
-# 301 Redirects from old /work to /portfolio
-/work /portfolio 301!
-/work/* /portfolio/:splat 301!
+# Preserve trailing slash canonical for /art-studio-in-pune/
+/art-studio-in-pune  /art-studio-in-pune/  301!
+/art-studio-in-pune/  /art-studio-in-pune.html  200
 
 # API and SPA fallback
 /api/send-email  /.netlify/functions/send-email  200

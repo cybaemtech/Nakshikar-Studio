@@ -19,7 +19,6 @@ import { Route as AboutRouteImport } from './routes/about'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as WorkCategoryRouteImport } from './routes/work_.$category'
 import { Route as ServicesCategoryRouteImport } from './routes/services_.$category'
-import { Route as PortfolioCategoryRouteImport } from './routes/portfolio_.$category'
 
 const WorkRoute = WorkRouteImport.update({
   id: '/work',
@@ -71,11 +70,6 @@ const ServicesCategoryRoute = ServicesCategoryRouteImport.update({
   path: '/services/$category',
   getParentRoute: () => rootRouteImport,
 } as any)
-const PortfolioCategoryRoute = PortfolioCategoryRouteImport.update({
-  id: '/portfolio_/$category',
-  path: '/portfolio/$category',
-  getParentRoute: () => rootRouteImport,
-} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -86,7 +80,6 @@ export interface FileRoutesByFullPath {
   '/privacy-policy': typeof PrivacyPolicyRoute
   '/services': typeof ServicesRoute
   '/work': typeof WorkRoute
-  '/portfolio/$category': typeof PortfolioCategoryRoute
   '/services/$category': typeof ServicesCategoryRoute
   '/work/$category': typeof WorkCategoryRoute
 }
@@ -99,7 +92,6 @@ export interface FileRoutesByTo {
   '/privacy-policy': typeof PrivacyPolicyRoute
   '/services': typeof ServicesRoute
   '/work': typeof WorkRoute
-  '/portfolio/$category': typeof PortfolioCategoryRoute
   '/services/$category': typeof ServicesCategoryRoute
   '/work/$category': typeof WorkCategoryRoute
 }
@@ -113,7 +105,6 @@ export interface FileRoutesById {
   '/privacy-policy': typeof PrivacyPolicyRoute
   '/services': typeof ServicesRoute
   '/work': typeof WorkRoute
-  '/portfolio_/$category': typeof PortfolioCategoryRoute
   '/services_/$category': typeof ServicesCategoryRoute
   '/work_/$category': typeof WorkCategoryRoute
 }
@@ -128,7 +119,6 @@ export interface FileRouteTypes {
     | '/privacy-policy'
     | '/services'
     | '/work'
-    | '/portfolio/$category'
     | '/services/$category'
     | '/work/$category'
   fileRoutesByTo: FileRoutesByTo
@@ -141,7 +131,6 @@ export interface FileRouteTypes {
     | '/privacy-policy'
     | '/services'
     | '/work'
-    | '/portfolio/$category'
     | '/services/$category'
     | '/work/$category'
   id:
@@ -154,7 +143,6 @@ export interface FileRouteTypes {
     | '/privacy-policy'
     | '/services'
     | '/work'
-    | '/portfolio_/$category'
     | '/services_/$category'
     | '/work_/$category'
   fileRoutesById: FileRoutesById
@@ -168,7 +156,6 @@ export interface RootRouteChildren {
   PrivacyPolicyRoute: typeof PrivacyPolicyRoute
   ServicesRoute: typeof ServicesRoute
   WorkRoute: typeof WorkRoute
-  PortfolioCategoryRoute: typeof PortfolioCategoryRoute
   ServicesCategoryRoute: typeof ServicesCategoryRoute
   WorkCategoryRoute: typeof WorkCategoryRoute
 }
@@ -245,13 +232,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ServicesCategoryRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/portfolio_/$category': {
-      id: '/portfolio_/$category'
-      path: '/portfolio/$category'
-      fullPath: '/portfolio/$category'
-      preLoaderRoute: typeof PortfolioCategoryRouteImport
-      parentRoute: typeof rootRouteImport
-    }
   }
 }
 
@@ -264,7 +244,6 @@ const rootRouteChildren: RootRouteChildren = {
   PrivacyPolicyRoute: PrivacyPolicyRoute,
   ServicesRoute: ServicesRoute,
   WorkRoute: WorkRoute,
-  PortfolioCategoryRoute: PortfolioCategoryRoute,
   ServicesCategoryRoute: ServicesCategoryRoute,
   WorkCategoryRoute: WorkCategoryRoute,
 }

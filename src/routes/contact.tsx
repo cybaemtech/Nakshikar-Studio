@@ -75,7 +75,7 @@ export const Route = createFileRoute("/contact")({
                   "@type": "ListItem",
                   position: 1,
                   name: "Home",
-                  item: "https://nakshikarsstudio.com/",
+                  item: "https://nakshikarsstudio.com",
                 },
                 {
                   "@type": "ListItem",

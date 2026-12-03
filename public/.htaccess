@@ -3,39 +3,53 @@
   RewriteEngine On
   RewriteBase /
 
+  # Prevent Apache mod_dir from adding trailing slashes to directories (e.g. /services, /portfolio)
+  DirectorySlash Off
+
   # Disable MultiViews to prevent automatic content negotiation matching
   Options -MultiViews
 
-  # Force 301 Redirect: HTTP / www -> https://nakshikarsstudio.com/
+  # Force 301 Redirect: HTTP / www -> https://nakshikarsstudio.com
+  RewriteCond %{HTTP:X-Forwarded-Proto} ^http$ [NC,OR]
   RewriteCond %{HTTPS} off [OR]
   RewriteCond %{HTTP_HOST} ^www\. [NC]
-  RewriteRule ^(.*)$ https://nakshikarsstudio.com/$1 [R=301,L]
+  RewriteRule ^$ https://nakshikarsstudio.com [R=301,L]
+
+  RewriteCond %{HTTP:X-Forwarded-Proto} ^http$ [NC,OR]
+  RewriteCond %{HTTPS} off [OR]
+  RewriteCond %{HTTP_HOST} ^www\. [NC]
+  RewriteRule ^(.+)$ https://nakshikarsstudio.com/$1 [R=301,L]
 
   # Route /api/send-email (with optional trailing slash) directly to the PHP script
   RewriteRule ^api/send-email/?$ /api/send-email.php [L]
 
-  # 301 Single-Hop Redirects for old filter URLs (?category=...) to clean category routes
-  RewriteCond %{QUERY_STRING} ^category=(Graphics|graphics)$ [NC]
-  RewriteRule ^(work|portfolio)/?$ https://nakshikarsstudio.com/portfolio/graphics? [R=301,L]
+  # 301 Single-Hop Redirects: /work, /work/*, /portfolio/*, /portfolio/, and /portfolio?... -> clean /portfolio
+  RewriteRule ^work/?$ https://nakshikarsstudio.com/portfolio? [R=301,L]
+  RewriteRule ^work/.+$ https://nakshikarsstudio.com/portfolio? [R=301,L]
+  RewriteRule ^portfolio/.+$ https://nakshikarsstudio.com/portfolio? [R=301,L]
+  RewriteRule ^portfolio/$ https://nakshikarsstudio.com/portfolio? [R=301,L]
 
-  RewriteCond %{QUERY_STRING} ^category=(Wall%20Design|wall-design)$ [NC]
-  RewriteRule ^(work|portfolio)/?$ https://nakshikarsstudio.com/portfolio/wall-design? [R=301,L]
+  RewriteCond %{QUERY_STRING} .
+  RewriteRule ^portfolio$ https://nakshikarsstudio.com/portfolio? [R=301,L]
 
-  RewriteCond %{QUERY_STRING} ^category=(Paintings|paintings)$ [NC]
-  RewriteRule ^(work|portfolio)/?$ https://nakshikarsstudio.com/portfolio/paintings? [R=301,L]
+  # 301 Redirects: alias/legacy service slugs (with or without trailing slash) -> canonical service URLs
+  RewriteRule ^services/walldesign/?$ https://nakshikarsstudio.com/services/wall-design [R=301,L]
+  RewriteRule ^services/painting/?$ https://nakshikarsstudio.com/services/paintings [R=301,L]
+  RewriteRule ^services/mural/?$ https://nakshikarsstudio.com/services/murals [R=301,L]
+  RewriteRule ^services/nameplate/?$ https://nakshikarsstudio.com/services/nameplates [R=301,L]
+  RewriteRule ^services/interiorsupport/?$ https://nakshikarsstudio.com/services/interior-support [R=301,L]
 
-  RewriteCond %{QUERY_STRING} ^category=(Murals|murals)$ [NC]
-  RewriteRule ^(work|portfolio)/?$ https://nakshikarsstudio.com/portfolio/murals? [R=301,L]
+  # Canonicalize /art-studio-in-pune to trailing slash and serve its prerendered HTML directly
+  RewriteRule ^art-studio-in-pune$ https://nakshikarsstudio.com/art-studio-in-pune/ [R=301,L]
+  RewriteRule ^art-studio-in-pune/$ /art-studio-in-pune.html [L]
 
-  RewriteCond %{QUERY_STRING} ^category=(Nameplates|nameplates)$ [NC]
-  RewriteRule ^(work|portfolio)/?$ https://nakshikarsstudio.com/portfolio/nameplates? [R=301,L]
+  # Remove trailing slash on all other non-root URLs (301 single-hop)
+  RewriteCond %{REQUEST_URI} ^/(.+)/$
+  RewriteRule ^ https://nakshikarsstudio.com/%1 [R=301,L]
 
-  RewriteCond %{QUERY_STRING} ^category=(Interior%20Support|interior-support)$ [NC]
-  RewriteRule ^(work|portfolio)/?$ https://nakshikarsstudio.com/portfolio/interior-support? [R=301,L]
-
-  # 301 Redirects from old /work and /work/* paths to /portfolio
-  RewriteRule ^work/?$ https://nakshikarsstudio.com/portfolio [R=301,L]
-  RewriteRule ^work/(.*)$ https://nakshikarsstudio.com/portfolio/$1 [R=301,L]
+  # Serve prerendered flat .html files for clean extensionless routes (e.g. /portfolio -> /portfolio.html)
+  RewriteCond %{REQUEST_FILENAME}.html -f
+  RewriteRule ^(.+)$ $1.html [L]
 
   # Allow direct access to existing static files, images, and directories
   RewriteCond %{REQUEST_FILENAME} -f [OR]

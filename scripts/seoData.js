@@ -5,7 +5,7 @@ export const ROUTES_SEO = {
     title: "Custom Art & Painting Studio in Pune | Nakshikars Studio",
     description:
       "We create custom paintings, wall murals, sculptures, signage and interior art for homes, hotels, offices and brands across Pune, Pimpri Chinchwad and Mumbai",
-    canonical: "https://nakshikarsstudio.com/",
+    canonical: "https://nakshikarsstudio.com",
     ogImage: DEFAULT_OG_IMAGE,
   },
   "/about": {
@@ -82,7 +82,7 @@ export const ROUTES_SEO = {
     title: "Art Studio in Pune | Nakshikars Studio",
     description:
       "Visit Nakshikars Studio, your custom art and painting studio in Pune. Discover mural wall painting, 3D wall painting designs, and customized name plates.",
-    canonical: "https://nakshikarsstudio.com/art-studio-in-pune",
+    canonical: "https://nakshikarsstudio.com/art-studio-in-pune/",
     ogImage: "https://nakshikarsstudio.com/assets/logo-37ICZ1Uk.png",
   },
   "/privacy-policy": {

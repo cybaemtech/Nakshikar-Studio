@@ -37,7 +37,7 @@ export const Route = createFileRoute("/")({
       { property: "og:image:width", content: "1200" },
       { property: "og:image:height", content: "630" },
       { property: "og:image:type", content: "image/jpeg" },
-      { property: "og:url", content: "https://nakshikarsstudio.com/" },
+      { property: "og:url", content: "https://nakshikarsstudio.com" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: "Custom Art & Painting Studio in Pune | Nakshikars Studio" },
       { name: "twitter:description", content: "We create custom paintings, wall murals, sculptures, signage and interior art for homes, hotels, offices and brands across Pune, Pimpri Chinchwad and Mumbai" },
@@ -51,7 +51,7 @@ export const Route = createFileRoute("/")({
               "@type": ["Organization", "LocalBusiness", "ProfessionalService"],
               "@id": "https://nakshikarsstudio.com/#organization",
               "name": "Nakshikar's Studio",
-              "url": "https://nakshikarsstudio.com/",
+              "url": "https://nakshikarsstudio.com",
               "logo": "https://nakshikarsstudio.com/logo.png",
               "image": "https://nakshikarsstudio.com/logo.png",
               "description": "Nakshikar's Studio crafts paintings, murals, sculptures, signages, branding and digital design for residential, commercial and luxury spaces.",
@@ -83,7 +83,7 @@ export const Route = createFileRoute("/")({
             {
               "@type": "WebSite",
               "@id": "https://nakshikarsstudio.com/#website",
-              "url": "https://nakshikarsstudio.com/",
+              "url": "https://nakshikarsstudio.com",
               "name": "Nakshikar's Studio",
               "description": "Nakshikar's Studio crafts paintings, murals, sculptures, signages, branding and digital design for residential, commercial and luxury spaces.",
               "publisher": {
@@ -93,7 +93,7 @@ export const Route = createFileRoute("/")({
             {
               "@type": "WebPage",
               "@id": "https://nakshikarsstudio.com/#webpage",
-              "url": "https://nakshikarsstudio.com/",
+              "url": "https://nakshikarsstudio.com",
               "name": "Custom Art & Painting Studio in Pune | Nakshikars Studio",
               "description": "We create custom paintings, wall murals, sculptures, signage and interior art for homes, hotels, offices and brands across Pune, Pimpri Chinchwad and Mumbai",
               "isPartOf": {
@@ -108,7 +108,7 @@ export const Route = createFileRoute("/")({
       },
     ],
     links: [
-      { rel: "canonical", href: "https://nakshikarsstudio.com/" },
+      { rel: "canonical", href: "https://nakshikarsstudio.com" },
       { rel: "preload", as: "image", href: heroMural, fetchPriority: "high" },
     ],
   }),
